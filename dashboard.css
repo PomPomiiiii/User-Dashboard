@@ -1,0 +1,192 @@
+/* ===========================
+   GLOBAL
+=========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(
+        135deg,
+        #000000,
+        #1c1c3c,
+        #1b3a5f,
+        #6d5d8c,
+        #c9a86a
+    );
+    background-size: 300% 300%;
+    animation: gradientMove 15s ease infinite;
+    overflow: hidden;
+    color: white;
+}
+
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ===========================
+   LAYOUT
+=========================== */
+.layout {
+    display: flex;
+    height: 100vh;
+    backdrop-filter: blur(10px);
+}
+
+/* ===========================
+   SIDEBAR (Glass)
+=========================== */
+.sidebar {
+    width: 240px;
+    padding: 30px 20px;
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-size: 18px;
+    font-weight: 600;
+    margin-bottom: 40px;
+}
+
+.nav-item {
+    display: block;
+    padding: 12px;
+    margin-bottom: 12px;
+    text-decoration: none;
+    color: #e0e0e0;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.nav-item:hover {
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-item.active {
+    background: rgba(255,255,255,0.2);
+}
+
+/* ===========================
+   MAIN CONTENT
+=========================== */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    overflow-y: auto;
+}
+
+/* Top Bar */
+.top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+}
+
+.top-bar h1 {
+    font-size: 26px;
+}
+
+.search-bar {
+    padding: 10px 15px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    width: 260px;
+    background: rgba(255,255,255,0.15);
+    color: white;
+}
+
+.search-bar::placeholder {
+    color: #ddd;
+}
+
+/* ===========================
+   TRAINING GRID
+=========================== */
+.training-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+/* Glass Cards */
+.training-card { /*UPDATED*/
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(18px);
+    border-radius: 20px;
+    padding: 25px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    transition: 0.3s ease;
+
+    display: flex;              /* 🔥 important */
+    flex-direction: column;     /* stack vertically */
+}
+
+.training-card:hover {
+    transform: translateY(-8px);
+}
+
+/* Card Header */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.card-header h2 {
+    font-size: 16px;
+}
+
+.duration {
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(135deg, #6d5d8c, #c9a86a);
+    color: #ffffff;
+
+    padding: 6px 14px;
+    border-radius: 50px;
+
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+
+    white-space: nowrap;
+}
+
+/* Description */
+.description {
+    font-size: 14px;
+    color: #e5e5e5;
+    margin-bottom: 20px;
+}
+
+/* Button */
+.details-btn { /* UPDATED */
+    margin-top: auto;   /* 🔥 pushes button to bottom */
+    
+    padding: 10px 16px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #6d5d8c, #c9a86a);
+    color: white;
+    font-weight: 500;
+    transition: 0.3s ease;
+}
+
+.details-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+}
